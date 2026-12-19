@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --pg-canvas: #f4f7fb;
+    --pg-surface: #ffffff;
+    --pg-surface-muted: #edf2f7;
+    --pg-border: #dce4ee;
+    --pg-text: #0b1526;
+    --pg-text-muted: #4b5d75;
+    --pg-accent: #0891b2;
+    --pg-accent-hover: #0e7490;
+    --pg-accent-soft: rgba(8, 145, 178, 0.1);
+    --pg-teal: #0d9488;
+  }
+
+  .dark {
+    --pg-canvas: #060d1a;
+    --pg-surface: #0b1526;
+    --pg-surface-muted: #101e35;
+    --pg-border: #1b2c47;
+    --pg-text: #e8eef6;
+    --pg-text-muted: #8ea3be;
+    --pg-accent: #06b6d4;
+    --pg-accent-hover: #22d3ee;
+    --pg-accent-soft: rgba(6, 182, 212, 0.12);
+    --pg-teal: #14b8a6;
+  }
+
+  html {
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    background-color: var(--pg-canvas);
+    color: var(--pg-text);
+  }
+}
+
+/* Tabular numerals helper for dashboards & tables */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean custom scrollbars matching dark navy aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 182, 212, 0.45);
+}
+
+/* Homepage cybersecurity backdrop & subtle motion (compositor-only) */
+@keyframes pg-grid-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(48px, 48px, 0);
+  }
+}
+
+@keyframes pg-scan-sweep {
+  0% {
+    transform: translate3d(0, -12%, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.45;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(0, 112%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes pg-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pg-orbit-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pg-node-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0.85;
+  }
+}
+
+@keyframes pg-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.pg-cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.pg-animate-grid {
+  animation: pg-grid-drift 28s linear infinite;
+  will-change: transform;
+}
+
+.pg-animate-scan {
+  animation: pg-scan-sweep 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.pg-animate-orbit {
+  animation: pg-orbit-spin 26s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.pg-animate-orbit-reverse {
+  animation: pg-orbit-spin-reverse 38s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.pg-animate-node {
+  animation: pg-node-float 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.pg-animate-enter {
+  animation: pg-fade-in-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pg-glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .pg-glass {
+  background: rgba(11, 21, 38, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .pg-animate-grid,
+  .pg-animate-scan,
+  .pg-animate-orbit,
+  .pg-animate-orbit-reverse,
+  .pg-animate-node {
+    animation: none !important;
+  }
+}

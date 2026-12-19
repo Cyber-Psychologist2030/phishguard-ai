@@ -1,0 +1,6 @@
+{
+  "name": "PhishGuard AI",
+  "description": "Cybersecurity platform for phishing email scanning, safe URL inspection, security analytics, AI-assisted threat guidance, and phishing awareness training.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
