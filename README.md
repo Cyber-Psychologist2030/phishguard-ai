@@ -37,15 +37,14 @@ A self-contained cybersecurity web application for **email phishing detection**,
 │   │   └── utils.ts               # Formatting & base-path asset helpers
 │   ├── pages/                     # All 14 application views
 │   └── types/api.ts               # Shared TypeScript interfaces
-├── vite.config.ts                 # Configurable VITE_BASE_PATH for GitHub Pages
-└── .env.example                   # Notes that zero env vars are required
+├── vite.config.ts                 # Fixed /phishguard-ai/ production base for GitHub Pages
 ```
 
 ---
 
 ## Running Locally (Zero Setup)
 
-No database, backend server, or `.env` file is required.
+No database, backend server, or environment variables are required.
 
 ```bash
 npm install
@@ -58,10 +57,10 @@ Open `http://localhost:3000`, create your account (`rashidhania500@gmail.com` au
 
 ## Deploying to GitHub Pages
 
-This project uses `HashRouter` and an optional `VITE_BASE_PATH` so every route works smoothly on GitHub Pages with no 404 refresh errors and **no repository secrets or variables required**.
+This project uses `HashRouter` and a built-in `/phishguard-ai/` production base path in `vite.config.ts`, so every route and asset works smoothly on GitHub Pages with **zero environment variables or secrets**.
 
 1. Push this repository to GitHub.
 2. Open **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Push to the `main` branch. `.github/workflows/deploy.yml` automatically sets `VITE_BASE_PATH=/<repo-name>/`, builds `dist/`, and publishes your live site.
+3. Push to the `main` branch. `.github/workflows/deploy.yml` builds `dist/` and publishes your live site.
 
 > **Important Note About Local Storage:** All users, checks, quizzes, notifications, rewards, and audit logs live strictly inside the current browser's `localStorage`. You can download a JSON backup anytime from **Settings** or the **Admin Dashboard**.

@@ -1,14 +1,15 @@
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
+import heroSocAsset from '../assets/images/hero_phishguard_soc_1797650407454.jpg';
+import emailShieldAsset from '../assets/images/feature_email_shield_1797650407586.jpg';
+import urlPrismAsset from '../assets/images/feature_url_prism_1797650407382.jpg';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
 export function assetPath(relativePath: string): string {
-  const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
-  const normalized = relativePath.startsWith('/') ? relativePath : `/${relativePath}`;
-  return `${base}${normalized}`;
+  return relativePath;
 }
 
 export function formatDateTime(value: string | Date): string {
@@ -71,7 +72,7 @@ export function riskMeta(level: string): {
 }
 
 export const GENERATED_ASSETS = {
-  heroSoc: '/src/assets/images/hero_phishguard_soc_1797650407454.jpg',
-  emailShield: '/src/assets/images/feature_email_shield_1797650407586.jpg',
-  urlPrism: '/src/assets/images/feature_url_prism_1797650407382.jpg',
+  heroSoc: heroSocAsset,
+  emailShield: emailShieldAsset,
+  urlPrism: urlPrismAsset,
 } as const;

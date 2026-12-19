@@ -4,11 +4,9 @@ import fs from 'fs';
 import path from 'path';
 import { defineConfig } from 'vite';
 
-export default defineConfig(() => {
-  const basePath = process.env.VITE_BASE_PATH || '/';
-
+export default defineConfig(({ command }) => {
   return {
-    base: basePath,
+    base: command === 'build' ? '/phishguard-ai/' : '/',
     plugins: [
       react(),
       tailwindcss(),
